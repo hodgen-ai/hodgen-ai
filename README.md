@@ -1,36 +1,59 @@
 # Mike Hodgen
 
-Practitioner Chief AI Officer. Building AI-native operating systems for consumer brands and SMBs. Writing about it at [hodgen.ai](https://hodgen.ai).
+In January 2020 the machines arrived at the solar-powered microfactory we had built in San Diego. Weeks later live events went dark worldwide, a festival apparel brand lost 80% of its revenue in a month, and there was a brand new factory to feed. I retitled myself Chief AI Officer that year and spent the next four rebuilding the company around it. We kept every employee.
 
-## What I'm Actually Doing
+I am a fractional Chief AI Officer in San Diego. I design the system, then I build it.
 
-- Running **Freedom Rave Wear**, a seven-figure DTC festival fashion brand, 10+ years operating, 162K IG
-- Rebuilt the company on AI: **30 production automations**, **3,000+ hours/year saved**, **+38% revenue per employee**, **5.0x blended ROAS** across Meta and Google
-- Shipped **30+ AI-native products** in production across e-commerce, fintech, healthtech, legal tech, proptech, devtools, consumer apps
+## How I build
 
-## Recent Velocity
+**AI goes on last.** Schema, ingest, reconciliation, permissions, and a state machine that survives a partial failure all come first. Build in that order and the model is a thin layer you can swap. Build it in reverse and the model is load-bearing, which is how demos become outages.
 
-- **808 commits across 26 projects in 30 days**, solo
-- 72 commits across 10 projects in a single 5-day week
-- 137 technical essays at [hodgen.ai/blog](https://hodgen.ai/blog) documenting real architectures, not theory
+**Every system stops for a human, and autonomy is earned per task type.** The approval is a database row: approved, edited, or rejected, with the correction stored beside it. That table is a readiness metric and a training set at the same time. A loop widens only after its own accuracy clears a bar over real volume, one task type at a time.
+[Why every system I ship stops](https://hodgen.ai/blog/human-in-the-loop-by-design)
 
-## Why Everything Here Is Private
+**The kill switch exists before the system runs.** One flag, default off, checked above anything that can spend money or reach a customer. Anything that executes before the check only looks gated in the diff.
+[Where I pull the plug](https://hodgen.ai/blog/where-i-pull-the-plug-on-ai)
 
-Every repo in this account is production client work, FRW proprietary IP, or internal tooling. The contribution graph tells the real story. For architecture deep-dives and case studies, see the essays below.
+**Invariants live in the database.** Double-entry enforced by Postgres triggers means no service, no script, and no future agent can write an unbalanced entry. Idempotency keys live there too, because a retry is not a new payroll run.
+[Idempotent writes for payroll](https://hodgen.ai/blog/atomic-idempotent-financial-writes-postgres-rpc) · [A database per client, by default](https://hodgen.ai/blog/client-data-isolation-by-default)
 
-## Selected Case Studies
+## The one I got wrong
 
-- [The 14-Skill AI Platform I Built to Run an Ecommerce Brand](https://hodgen.ai/blog/14-skill-ai-ecommerce-platform)
-- [808 Commits in 30 Days: AI Development Velocity at Scale](https://hodgen.ai/blog/808-commits-30-days-ai-velocity)
-- [AI for DTC Brands: The Playbook Nobody Else Is Writing](https://hodgen.ai/blog/ai-for-dtc-brands-playbook)
-- [Multi-Model AI Architecture](https://hodgen.ai/blog/multi-model-ai-architecture)
-- [The Age of Doers](https://hodgen.ai/blog/the-age-of-doers)
-- [What Is a Chief AI Officer](https://hodgen.ai/blog/what-is-a-chief-ai-officer)
+I built an autonomous ads system that reported wins it had never verified. Nothing crashed, which is exactly why it ran that way for days. A monitor that cannot distinguish "verified good" from "never ran" has to report nothing at all, and mine did not.
 
-## Stack
+The write-up is public, on my own domain, under my name:
+[When the AI lies about success](https://hodgen.ai/blog/the-ai-that-lies-about-success) · [Silence is not success](https://hodgen.ai/blog/silence-is-not-success-honest-heartbeats-monitoring)
 
-Next.js 16 · TypeScript · Tailwind CSS v4 · Supabase · Claude Opus · Gemini 3 Pro · Nano Banana Pro · Veo 3.1 · Python · Shopify GraphQL · Resend · Cloudflare · Vercel
+I publish the failures because the ones I have not hit yet are the expensive ones. Two more, both bugs that cost me a day and now cost you nothing:
+[Supabase RLS infinite recursion (42P17)](https://hodgen.ai/blog/rls-recursion-bug-that-looked-like-broken-login) · [The OpenTelemetry counter that multiplies your metrics](https://hodgen.ai/blog/opentelemetry-cumulative-counter-trap)
 
-## Contact
+## What the tooling actually costs
 
-[mike@hodgen.ai](mailto:mike@hodgen.ai) · [hodgen.ai](https://hodgen.ai) · [calendly.com/mike-hodgen/30min](https://calendly.com/mike-hodgen/30min)
+I run my own OpenTelemetry board over every Claude Code session, so I can answer this with a number instead of an adjective. Over 11 weeks this summer: **354 commits across 33 projects, for $2,580 of model spend.**
+
+Cost per unit of shipped work is the metric I manage. Lines of code is not, because with agents in the loop lines are nearly free, and a number that only goes up is not a number you can steer by. Two honest notes on the instrument: about 70% of my sessions launch from a workspace root and collapse into one bucket, so the project count is low, and the window is a summer, not a career.
+[A full quarter of proof](https://hodgen.ai/blog/1900-commits-one-quarter-solo-studio) · [The stack behind every build](https://hodgen.ai/blog/the-stack-behind-every-build-primitives)
+
+## Why this profile has one repo
+
+93 of my 94 repositories are private and will stay that way. They run client operations and hold company IP that is not mine to publish. The public trail is the writing: **311 live posts** at [hodgen.ai](https://hodgen.ai), each technical piece paired with a plain-English version, first person, about systems I built and still run.
+
+## Before the telemetry existed
+
+I co-founded a DTC festival fashion brand and ran it for a decade.
+
+- **2015.** Two people, $200 of fabric, hand-sewing in an apartment, launched on Etsy.
+- **2017.** Built the microfactory in San Diego. Handmade, local, 0.5% defect rate.
+- **2021 to 2023.** Ran the company on AI as its CEO, not as an advisor to one. Product, SEO, pricing, and inventory each got a layer.
+- **2024.** +38% revenue per employee, 42% less manual ops time, 4,500+ products, 10 people.
+- **2026.** Handed the CEO seat to my co-founder. I build for other companies now.
+
+Since then: finance and RIA, packaging, window and shade operations, security staffing, e-commerce, legal, telehealth, fitness, proptech, devtools. I do not name clients, which is the same reason the repositories are private.
+
+**Stack.** TypeScript, Next.js, React, Postgres and Supabase with RLS first, Vercel, Claude and Gemini including realtime voice, Python, OpenTelemetry.
+
+**Elsewhere.** [US Chamber of Commerce](https://www.uschamber.com/co/good-company/launch-pad/how-3-brands-tapped-technology-to-slay-inventory-overhang) · [Insomniac](https://www.insomniac.com/magazine/freedom-rave-wear-is-the-new-face-of-rave-fashion/)
+
+## Reach me
+
+[hodgen.ai](https://hodgen.ai) for the writing · [hodgen.ai/book](https://hodgen.ai/book) for my calendar
